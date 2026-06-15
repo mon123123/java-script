@@ -1,0 +1,56 @@
+// deep copy vs sallow copy 
+var person = {
+  fname : "monali",
+  lname : "upadhyay",
+  age : 22,
+  isMarried : false,
+  city : {
+    name:"lucknow",
+    location:"south",
+    area:221660,
+    places:{
+        places1:"indra nagar",
+        place2:"gomti nagar"
+    }
+  
+  }
+}
+// shallow copy
+
+// person1 = person// sallow copy person2 refrence person
+// console.log(person1)
+// person1.age=34// 
+// console.log(person)// if i change in person1 object it will also change in person object
+
+// // deep copy 
+
+// person1 = {...person}
+// console.log(person1)
+// person1.age=35
+// console.log(person)// if i change in person1 object it will not change in person object 
+// person1.city.area=272301
+// console.log(person1.city.area)
+// console.log(person.city.area)// but problem is it  can be change in nested object because it point of reference 
+
+// // for solve this we use JSON 
+
+// // JSON stands for java script object notation 
+// // hamare pass java script object notation concept hota hai jisme ham apne ds ko object notation me denote ya represent kar sakte hai 
+
+// var jsonobj = JSON.stringify(person)// ye method tab kaam karta hai jab object me koi undefined values ya functions na ho
+// console.log(jsonobj)
+// console.log(person)
+
+// jsonobj.city.area=272301// it gives error we can change any property
+// console.log(person.city.area)
+
+// // we can use structured clone method (best & modern)
+
+// const deepcopy = structuredClone(person)
+// console.log(deepcopy)
+// console.log(person)
+
+// deepcopy.city.area=272301// ye change nhi hoga
+// console.log(person.city.area)
+
+
